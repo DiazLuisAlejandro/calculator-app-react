@@ -1,6 +1,7 @@
 import { Colors } from '@/constants/Colors';
 import { StyleSheet } from 'react-native';
 
+
 export const globalStyles = StyleSheet.create({
   background: {
     flex: 1,
@@ -12,15 +13,15 @@ export const globalStyles = StyleSheet.create({
     justifyContent: 'flex-end',
     paddingBottom: 20,
   },
-
+  
   mainResult: {
     color: Colors.textPrimary,
     fontSize: 70,
     textAlign: 'right',
     fontWeight: '400',
-    // fontFamily: 'SpaceMono',
+    
   },
-
+  
   subResult: {
     color: Colors.textSecondary,
     fontSize: 40,
@@ -36,10 +37,10 @@ export const globalStyles = StyleSheet.create({
   },
 
   button: {
-    height: 80,
-    width: 80,
+    height: 70,
+    width: 70,
     backgroundColor: Colors.darkGray,
-    borderRadius: 100,
+    borderRadius: 20,
     justifyContent: 'center',
     marginHorizontal: 10,
   },
@@ -50,6 +51,6 @@ export const globalStyles = StyleSheet.create({
     fontSize: 30,
     color: Colors.textPrimary,
     fontWeight: '300',
-    fontFamily: 'SpaceMono',
-  },
+    fontFamily: 'Arial',
+  }
 });
