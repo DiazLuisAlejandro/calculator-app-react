@@ -39,7 +39,7 @@ export const globalStyles = StyleSheet.create({
   button: {
     height: 70,
     width: 70,
-    backgroundColor: Colors.darkGray,
+    backgroundColor: Colors.background,
     borderRadius: 20,
     justifyContent: 'center',
     marginHorizontal: 10,

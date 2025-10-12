@@ -15,7 +15,7 @@ interface Props {
 
 const CalculatorButton = ({
   label,
-  color = Colors.darkGray,
+  color = Colors.background,
   blackText = false,
   doubleSize = false,
   onPress,

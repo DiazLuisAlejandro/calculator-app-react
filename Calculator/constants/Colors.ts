@@ -1,9 +1,9 @@
 export const Colors = {
-  darkGray: '#2D2D2D',
-  lightGray: '#9B9B9B',
-  orange: '#FF9427',
+  green: '#7fd539ff',
+  blue: '#95dfffff',
+  pink: '#ff0cd2ff',
 
   textPrimary: 'white',
   textSecondary: '#666666',
-  background: '#000000',
+  background: '#000000ff',
 } as const;

@@ -9,12 +9,11 @@ enum Operator {
 
 export const useCalculator = () => {
   const [formula, setFormula] = useState('0');
-
   const [number, setNumber] = useState('0');
   const [prevNumber, setPrevNumber] = useState('0');
-
-  const lastOperation = useRef<Operator>(undefined);
-
+  const [justCalculated, setJustCalculated] = useState(false);
+  const lastOperation = useRef<Operator | undefined>(undefined);
+  
   useEffect(() => {
     if (lastOperation.current) {
       const firstFormulaPart = formula.split(' ').at(0);
@@ -33,15 +32,14 @@ export const useCalculator = () => {
     setNumber('0');
     setPrevNumber('0');
     setFormula('0');
-
     lastOperation.current = undefined;
+    setJustCalculated(false);
   };
 
   const toggleSign = () => {
     if (number.includes('-')) {
       return setNumber(number.replace('-', ''));
     }
-
     setNumber('-' + number);
   };
 
@@ -96,23 +94,19 @@ export const useCalculator = () => {
     const [firstValue, operation, secondValue] = formula.split(' ');
 
     const num1 = Number(firstValue);
-    const num2 = Number(secondValue); // NaN
+    const num2 = Number(secondValue);
 
     if (isNaN(num2)) return num1;
 
     switch (operation) {
       case Operator.add:
         return num1 + num2;
-
       case Operator.subtract:
         return num1 - num2;
-
       case Operator.multiply:
         return num1 * num2;
-
       case Operator.divide:
         return num1 / num2;
-
       default:
         throw new Error(`Operation ${operation} not implemented`);
     }
@@ -121,12 +115,20 @@ export const useCalculator = () => {
   const calculateResult = () => {
     const result = calculateSubResult();
     setFormula(`${result}`);
-
-    lastOperation.current = undefined;
+    setNumber(`${result}`);
     setPrevNumber('0');
+    lastOperation.current = undefined;
+    setJustCalculated(true); 
   };
 
   const buildNumber = (numberString: string) => {
+
+    if (justCalculated) {
+      setNumber(numberString === '.' ? '0.' : numberString);
+      setFormula(numberString);
+      setJustCalculated(false);
+      return;
+    }
 
     if (number.includes('.') && numberString === '.') return;
 
