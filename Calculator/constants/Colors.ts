@@ -1,7 +1,7 @@
 export const Colors = {
-  green: '#7fd539ff',
-  blue: '#95dfffff',
-  pink: '#ff0cd2ff',
+  green: '#1d9003ff',
+  blue: '#46b6e6ff',
+  pink: '#b2c200a7',
 
   textPrimary: 'white',
   textSecondary: '#666666',
