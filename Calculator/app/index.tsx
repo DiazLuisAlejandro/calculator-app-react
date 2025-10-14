@@ -3,7 +3,7 @@ import ThemeText from '@/components/ThemeText';
 import { Colors } from '@/constants/Colors';
 import { useCalculator } from '@/hooks/useCalculator';
 import { globalStyles } from '@/styles/global-styles';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 
 const CalculatorApp = () => {
   const {
@@ -94,12 +94,17 @@ const CalculatorApp = () => {
 
       <View style={globalStyles.row}>
         <CalculatorButton
+          label="%"
+          color={Colors.pink}
+          onPress={() => null}
+        />
+        <CalculatorButton
           label="0"
           color={Colors.green}
-          doubleSize
+          
           onPress={() => buildNumber('0')}
         />
-        <CalculatorButton label="." onPress={() => buildNumber('.')} />
+        <CalculatorButton label="." color={Colors.pink} onPress={() => buildNumber('.')} />
 
         <CalculatorButton
           label="="
